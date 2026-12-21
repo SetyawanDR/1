@@ -1,0 +1,599 @@
+/* Font Pairing */
+.font-heading {
+    font-family: 'Instrument Serif', Georgia, serif;
+    letter-spacing: 0.01em;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Efek kaca transparan (Glassmorphism) */
+.glass-panel {
+    background: rgba(200, 215, 200, 0.25);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Jendela transparan (Glassmorphism) untuk 8 ikon utama */
+.glass-window {
+    background: rgba(245, 245, 247, 0.62);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.42);
+}
+
+.glass-titlebar {
+    background: rgba(227, 227, 229, 0.58);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.glass-window-warm {
+    background: rgba(244, 238, 225, 0.64);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.42);
+}
+
+.glass-titlebar-warm {
+    background: rgba(239, 231, 216, 0.6);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* Dual Background Video untuk Radial / Circular Reveal dari Tombol */
+.bg-video-layer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -10;
+    opacity: 1;
+    clip-path: none;
+    -webkit-clip-path: none;
+    border-radius: 0;
+    will-change: clip-path;
+}
+
+.bg-video-layer.is-under {
+    z-index: -11;
+}
+
+.bg-video-layer.is-revealing {
+    z-index: -9;
+    transition: clip-path 0.95s cubic-bezier(0.22, 1, 0.36, 1), -webkit-clip-path 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Penyesuaian kaca & teks saat background2 (Midnight) aktif */
+body.theme-midnight #bg-tint {
+    background: radial-gradient(circle at 50% 45%, rgba(16, 26, 62, 0.12) 0%, rgba(4, 8, 22, 0.35) 100%);
+}
+
+body.theme-midnight .glass-panel {
+    background: rgba(18, 28, 52, 0.42);
+    border-color: rgba(186, 210, 255, 0.22);
+}
+
+body.theme-midnight .glass-window,
+body.theme-midnight .glass-window-warm {
+    background: rgba(18, 28, 52, 0.64);
+    border-color: rgba(186, 210, 255, 0.25);
+    color: rgba(240, 244, 255, 0.94);
+}
+
+body.theme-midnight .glass-titlebar,
+body.theme-midnight .glass-titlebar-warm {
+    background: rgba(12, 20, 40, 0.68);
+    border-color: rgba(186, 210, 255, 0.2);
+    color: rgba(240, 244, 255, 0.92);
+}
+
+body.theme-midnight .glass-window h1,
+body.theme-midnight .glass-window h2,
+body.theme-midnight .glass-window h3,
+body.theme-midnight .glass-window-warm h1,
+body.theme-midnight .glass-window-warm h2,
+body.theme-midnight .glass-window-warm h3,
+body.theme-midnight .glass-window .text-slate-900,
+body.theme-midnight .glass-window .text-slate-800,
+body.theme-midnight .glass-window .text-gray-700,
+body.theme-midnight .glass-window-warm .text-stone-900,
+body.theme-midnight .glass-window-warm .text-stone-800,
+body.theme-midnight .glass-window-warm .text-stone-700 {
+    color: rgba(240, 244, 255, 0.94);
+}
+
+body.theme-midnight header .text-gray-900,
+body.theme-midnight #live-time,
+body.theme-midnight #live-date,
+body.theme-midnight .glass-panel .text-gray-800,
+body.theme-midnight #bg-toggle-btn,
+body.theme-midnight #sfx-toggle-btn,
+body.theme-midnight footer .text-gray-800 {
+    color: rgba(240, 244, 255, 0.92);
+}
+
+body.theme-midnight,
+body.theme-midnight .glass-panel,
+body.theme-midnight .glass-window,
+body.theme-midnight .glass-titlebar,
+body.theme-midnight .glass-window-warm,
+body.theme-midnight .glass-titlebar-warm,
+body.theme-midnight #bg-tint,
+body.theme-midnight header .text-gray-900,
+body.theme-midnight #live-time,
+body.theme-midnight #live-date,
+body.theme-midnight .glass-panel .text-gray-800,
+body.theme-midnight #bg-toggle-btn,
+body.theme-midnight #sfx-toggle-btn,
+body.theme-midnight footer .text-gray-800 {
+    transition: background-color 0.9s ease, border-color 0.9s ease, color 0.9s ease;
+}
+
+/* Vignette tipis agar titik putih tetap jelas di atas video senja/fajar */
+#bg-tint {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -5;
+    background: radial-gradient(circle at 50% 45%, rgba(25, 18, 14, 0.08) 0%, rgba(18, 12, 10, 0.24) 100%);
+}
+
+/* Dust Motes & Constellation Canvas */
+#dust-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Efek hover membesar ala macOS Dock */
+.dock-icon {
+    transition: transform 0.2s ease, margin 0.2s ease;
+}
+
+.dock-icon:hover {
+    transform: scale(1.25) translateY(-6px);
+}
+
+/* Efek hover item desktop + 3D Tilt & Ripple/Glow (Ide #1) */
+.desktop-item {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --mag-x: 0px;
+    --mag-y: 0px;
+    --scale: 1;
+    transform: perspective(700px) translate3d(var(--mag-x), var(--mag-y), 0) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(var(--scale));
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+}
+
+.desktop-item.is-tilting {
+    transition: transform 0.08s ease-out;
+    will-change: transform;
+}
+
+.desktop-item .glass-panel {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18), 0 0 0 0 rgba(255, 255, 255, 0);
+    transition: background-color 0.25s ease, box-shadow 0.3s ease, border-color 0.25s ease;
+}
+
+.desktop-item .glass-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle 75px at var(--glow-x, 50%) var(--glow-y, 50%),
+        rgba(255, 255, 255, 0.42),
+        rgba(255, 255, 255, 0) 75%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.desktop-item:hover .glass-panel::before,
+.desktop-item.is-tilting .glass-panel::before {
+    opacity: 1;
+}
+
+.desktop-item:hover .glass-panel {
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.26), 0 0 22px rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
+.desktop-item.is-pressed {
+    --scale: 0.94;
+}
+
+.folder-ripple {
+    position: absolute;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.12) 60%, rgba(255, 255, 255, 0) 100%);
+    transform: translate(-50%, -50%) scale(0.15);
+    pointer-events: none;
+    animation: folderRippleAnim 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    z-index: 2;
+}
+
+@keyframes folderRippleAnim {
+    0% {
+        opacity: 0.9;
+        transform: translate(-50%, -50%) scale(0.15);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2.4);
+    }
+}
+
+body.theme-midnight .desktop-item:hover .glass-panel {
+    box-shadow: 0 16px 34px rgba(4, 8, 22, 0.55), 0 0 24px rgba(150, 195, 255, 0.32);
+}
+
+/* STYLING APPLE NOTES UNTUK NOTEBOOK */
+.notes-modal-bg {
+    background-color: rgba(245, 245, 247, 0.65) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.notes-sidebar {
+    border-right: 1px solid rgba(255, 255, 255, 0.3);
+    background-color: rgba(227, 227, 229, 0.55);
+}
+
+.notes-titlebar {
+    background-color: rgba(227, 227, 229, 0.55) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+
+.notes-text-content {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1d1d1f;
+}
+
+.notes-text-content h2 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: #000;
+}
+
+.notes-text-content p {
+    font-weight: 400;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.notes-text-content strong {
+    font-weight: 700;
+    color: #000;
+}
+
+.note-sidebar-item.active {
+    background-color: rgba(209, 209, 214, 0.7);
+    border-radius: 6px;
+}
+
+.note-sidebar-item:hover:not(.active) {
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 6px;
+}
+
+/* Kustom Scrollbar Widget Musik Spotify & Jendela Umum */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Styling Masonry / Waterfall Grid */
+.masonry-grid {
+    column-count: 3;
+    column-gap: 1rem;
+}
+
+.masonry-item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+}
+
+/* Mencegah layar ikut bergeser saat menggambar di kanvas sentuh */
+#sticky-canvas {
+    touch-action: none;
+}
+
+/* Efek Animasi Fade untuk Next Level Sketch */
+@keyframes crossFade {
+    0%, 45% { opacity: 1; }
+    50%, 95% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+.fade-img-before {
+    animation: crossFade 6s infinite;
+}
+
+@keyframes crossFadeAfter {
+    0%, 45% { opacity: 0; }
+    50%, 95% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.fade-img-after {
+    animation: crossFadeAfter 6s infinite;
+}
+
+/* Ide #4: Compare Slider Before/After (garis lurus saja) */
+.compare-stage {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+}
+
+.compare-stage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: rgba(15, 23, 42, 0.85);
+    pointer-events: none;
+}
+
+.compare-before-clip {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
+    pointer-events: none;
+}
+
+.compare-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--split, 50%);
+    width: 2px;
+    background: rgba(255, 255, 255, 0.95);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+/* Ide #4: Filter & Reaction Chips di Sticky Wall */
+.wall-filter-chip {
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid rgba(120, 113, 108, 0.25);
+    background: rgba(255, 255, 255, 0.55);
+    color: #44403c;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.wall-filter-chip.is-active {
+    background: #292524;
+    color: #fafaf9;
+    border-color: #292524;
+}
+
+.wall-reaction-btn {
+    padding: 2px 7px;
+    border-radius: 9999px;
+    font-size: 10px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    color: #292524;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.wall-reaction-btn:hover {
+    transform: scale(1.06);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Poin 5: Toast Notification Halus */
+#ui-toast-container {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+    max-width: min(340px, calc(100vw - 32px));
+}
+
+.ui-toast {
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #0f172a;
+    background: rgba(248, 250, 252, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.ui-toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ui-toast--error {
+    background: rgba(254, 242, 242, 0.92);
+    border-color: rgba(248, 113, 113, 0.55);
+    color: #7f1d1d;
+}
+
+.ui-toast--success {
+    background: rgba(240, 253, 244, 0.92);
+    border-color: rgba(74, 222, 128, 0.55);
+    color: #14532d;
+}
+
+body.theme-midnight .ui-toast {
+    background: rgba(18, 28, 52, 0.88);
+    border-color: rgba(186, 210, 255, 0.28);
+    color: rgba(240, 244, 255, 0.95);
+}
+
+body.theme-midnight .ui-toast--error {
+    background: rgba(69, 10, 10, 0.9);
+    border-color: rgba(248, 113, 113, 0.5);
+    color: #fecaca;
+}
+
+body.theme-midnight .ui-toast--success {
+    background: rgba(6, 78, 59, 0.9);
+    border-color: rgba(74, 222, 128, 0.5);
+    color: #bbf7d0;
+}
+
+/* CSS RESPONSIVE KHUSUS LAYAR HP (MOBILE) + Poin 4 blur ringan */
+@media (max-width: 768px) {
+    .glass-panel {
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    .glass-window,
+    .glass-window-warm {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    .glass-titlebar,
+    .glass-titlebar-warm {
+        backdrop-filter: blur(9px);
+        -webkit-backdrop-filter: blur(9px);
+    }
+
+    body {
+        overflow-y: auto !important;
+        height: auto !important;
+        min-height: 100vh;
+        padding: 12px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+    }
+
+    header {
+        width: 100% !important;
+        max-width: 375px !important;
+        margin: 0 auto 14px auto !important;
+        justify-content: flex-start !important;
+    }
+
+    .flex-1.pt-2.relative {
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding: 0 !important;
+        gap: 14px !important;
+    }
+
+    .w-\[330px\] {
+        width: 100% !important;
+        max-width: 375px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 14px !important;
+    }
+
+    .w-\[330px\] > div:nth-child(1) {
+        order: 1 !important;
+    }
+
+    .w-\[330px\] > div:nth-child(2) {
+        order: 2 !important;
+    }
+
+    .absolute.left-1\/2.top-1\/2 {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        transform: none !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+        width: 100% !important;
+        max-width: 375px !important;
+        justify-items: center !important;
+        order: 3 !important;
+    }
+
+    .w-\[330px\] > div:nth-child(3) {
+        order: 4 !important;
+    }
+
+    footer {
+        margin-top: 20px !important;
+        width: 100% !important;
+    }
+
+    footer .glass-panel {
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        padding: 8px 10px !important;
+        max-width: 375px !important;
+        margin: 0 auto;
+        overflow-x: auto;
+    }
+
+    footer .dock-icon {
+        width: 36px !important;
+        height: 36px !important;
+        flex-shrink: 0;
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+    .desktop-item {
+        transform: none !important;
+    }
+    .desktop-item:active {
+        transform: scale(0.95) !important;
+    }
+}
