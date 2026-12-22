@@ -838,7 +838,7 @@ const notebookFiles = {
     'note (1).txt': {
         title: 'Introduce',
         date: '06 Aug 2026',
-        content: '<h2>Perkenalan</h2><p>Wahai rakyat sipil sekalian wkwkwk, saya Setyawan disini sedang belajar caranya membuat website, terimaksihXD. Dan saya sangat sayang Reyna.</p>'
+        content: '<h2>Perkenalan</h2><p>Wahai rakyat sipil sekalian wkwkwk, saya Setyawan disini sedang belajar caranya membuat website, terimaksihXD..</p>'
     }
 };
 
