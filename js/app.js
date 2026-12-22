@@ -579,8 +579,9 @@ function toggleBackground() {
 // KONTROL PLAYLIST & PEMUTAR MUSIK
 // -----------------------------------------------------------
 const playlist = [
-    { title: "Lighter", file: "music/lighter.mp3" },
-    { title: "Sadmad", file: "music/sadmad.mp3" }
+    { title: "The Beginning - RandomBeats, Rifti Beats", file: "music/the beginning.mp3" },
+    { title: "On Our Way - RandomBeats, Rifti Beats", file: "music/on our way.mp3" },
+    { title: "Aerith's Theme Lofi - Rifti Beats", file: "music/aeriths theme lofi.mp3" }
 ];
 
 let currentSongIndex = 0;
@@ -678,7 +679,7 @@ function loadSong(index) {
 }
 
 function switchSongWithCrossfade(index, shouldPlay = true) {
-    const targetVol = parseFloat(volSlider.value) || 0.18;
+    const targetVol = parseFloat(volSlider.value) || 0.30;
     const song = playlist[index];
     currentSongTitle.innerText = song.title;
     initPlaylistUI();
@@ -743,7 +744,7 @@ function switchSongWithCrossfade(index, shouldPlay = true) {
 
 function togglePlay() {
     playUiSound('click');
-    const targetVol = parseFloat(volSlider.value) || 0.18;
+    const targetVol = parseFloat(volSlider.value) || 0.30;
     if (isPlaying) {
         fadeSingleAudio(activeAudio, 0, 400, () => {
             activeAudio.pause();
@@ -801,7 +802,7 @@ window.addEventListener('DOMContentLoaded', () => {
     injectSfxToggleButton();
     syncSosmedIcons(isMidnightBg);
 
-    const initialVol = parseFloat(volSlider.value) || 0.18;
+    const initialVol = parseFloat(volSlider.value) || 0.30;
     activeAudio.volume = 0;
 
     const startInitialPlayback = () => {
@@ -838,7 +839,7 @@ const notebookFiles = {
     'note (1).txt': {
         title: 'Introduce',
         date: '06 Aug 2026',
-        content: '<h2>Perkenalan</h2><p>Wahai rakyat sipil sekalian wkwkwk, saya Setyawan disini sedang belajar caranya membuat website, terimaksihXD..</p>'
+        content: '<h2>Perkenalan</h2><p>Wahai rakyat sipil sekalian wkwkwk, saya Setyawan disini sedang belajar caranya membuat website, terimaksihXD.</p>'
     }
 };
 
